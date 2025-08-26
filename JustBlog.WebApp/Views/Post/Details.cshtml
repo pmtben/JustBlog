@@ -1,0 +1,125 @@
+﻿@using JustBlog.Application.ViewModel
+@model PostDetailViewModel
+
+@{
+    ViewBag.Title = "Detail Post";
+}
+
+<!-- Title -->
+<h1>@Model.Post.Title</h1>
+
+<!-- Category & Tags -->
+<p class="text-muted">
+    Posted by <strong>@Model.Post.UserName</strong>
+</p>
+
+<p class="text-muted">
+    Category : <strong>@Model.Post.CategoryName</strong>
+</p>
+
+<p class="text-muted">
+    Rate : <strong>@Model.Post.Rate</strong>
+</p>
+
+<p class="text-muted">
+    View : <strong>@Model.Post.Viewer</strong>
+</p>
+
+<p class="text-muted">
+    Created Date : <strong>@Model.Post.CreateDate</strong>
+</p>
+
+@if (Model.Post.Tags != null && Model.Post.Tags.Any())
+{
+    <p>
+        <strong>Tags:</strong>
+        @foreach (var tag in Model.Post.Tags)
+        {
+            <span class="badge bg-primary">@tag.NameTag</span>
+        }
+    </p>
+}
+
+<!-- Description -->
+<p>@Model.Post.PostContent</p>
+
+<hr />
+
+<!-- Rating Section -->
+<h3>Rate this post</h3>
+<form method="post" asp-action="RatePost" asp-controller="Post">
+    <input type="hidden" name="postId" value="@Model.Post.Id" />
+    <select name="score" class="form-select w-25 d-inline">
+        <option value="1">⭐</option>
+        <option value="2">⭐⭐</option>
+        <option value="3">⭐⭐⭐</option>
+        <option value="4">⭐⭐⭐⭐</option>
+        <option value="5">⭐⭐⭐⭐⭐</option>
+    </select>
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<hr />
+
+<!-- Comments Section -->
+<h3>Comments</h3>
+@if (Model.Comments != null && Model.Comments.Any())
+{
+    <ul class="list-group">
+        @foreach (var comment in Model.Comments)
+        {
+            <li class="list-group-item">
+                <p><strong>@comment.DisplayName</strong> - @comment.CreateDate.ToString("dd/MM/yyyy HH:mm")</p>
+                <p>@comment.CommentContent</p>
+            </li>
+        }
+    </ul>
+}
+else
+{
+    <p>No comments yet.</p>
+}
+
+<!-- Add Comment Section -->
+<h3>Leave a Comment</h3>
+<form method="post" asp-action="AddComment" asp-controller="Post">
+    <input type="hidden" name="PostId" value="@Model.Post.Id" />
+
+    <div class="mb-3">
+        <label for="commentContent" class="form-label">Comment</label>
+        <textarea class="form-control" id="commentContent" name="CommentContent" rows="3" required></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Comment</button>
+</form>
+
+@if (TempData["CommentSuccessMessage"] != null)
+{
+    <div class="alert alert-success mt-3">@TempData["CommentSuccessMessage"]</div>
+}
+
+@if (TempData["CommentErrorMessage"] != null)
+{
+    <div class="alert alert-danger mt-3">@TempData["CommentErrorMessage"]</div>
+}
+
+<script>
+    window.onload = function () {
+        // Kiểm tra nếu trang vừa được load lại do gửi bình luận thành công
+        if (window.location.href.includes("Detail")) {
+            document.getElementById("commentContent").value = "";
+            document.getElementById("displayName").value = "";
+        }
+    };
+</script>

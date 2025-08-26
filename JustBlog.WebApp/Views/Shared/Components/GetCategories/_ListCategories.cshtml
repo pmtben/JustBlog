@@ -1,0 +1,12 @@
+﻿@using JustBlog.Application.Dtos.CategoryDto
+
+@model List<CategoryDto>
+
+@foreach (var category in Model)
+{
+    <li>
+        <a href="@Url.Action("Index", "Post", new { categoryName = category.NameCategory })" class="list-group-item list-group-item-action">
+            @category.NameCategory
+        </a>
+    </li>
+}

@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "JustBlog.Api\\JustBlog.Api.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "JustBlog.WebApp\\JustBlog.App.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

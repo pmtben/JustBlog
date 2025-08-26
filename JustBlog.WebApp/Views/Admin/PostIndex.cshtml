@@ -1,0 +1,88 @@
+﻿@model List<JustBlog.Application.Dtos.PostDto.PostDto>
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<h2>Post List</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Views</th>
+            <th>Rating</th>
+            <th>Created Date</th>
+            <th>Publish</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var post in Model)
+        {
+            <tr id="post-@post.Id">
+                <td>@post.Title</td>
+                <td>@post.PostContent</td>
+                <td>@post.Viewer</td>
+                <td>@post.Rate</td>
+                <td>@post.CreateDate</td>
+                <td>
+                    <input type="checkbox" class="publish-checkbox" data-id="@post.Id"
+                    @(post.IsPublish ? "checked" : "") />
+                </td>
+                <td>
+                    <button class="btn btn-danger delete-btn" data-id="@post.Id.ToString()">Delete</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+    document.querySelectorAll(".delete-btn").forEach(button => {
+        button.addEventListener("click", function() {
+            let postId = this.dataset.id; // Cách lấy data-id đúng nhất
+            confirmDelete(postId);
+        });
+    });
+
+    function confirmDelete(postId) {
+        if (confirm("Are you sure you want to delete this post?")) {
+            fetch(`https://localhost:7205/api/post/${postId}`, {
+                method: "DELETE"
+            })
+            .then(response => {
+                if (response.ok) {
+                    alert("Post deleted successfully!");
+                    document.getElementById(`post-${postId}`).remove();
+                } else {
+                    alert("Failed to delete post.");
+                }
+            })
+            .catch(error => console.error("Error:", error));
+        }
+    }
+    $(document).ready(function () {
+        $(".publish-checkbox").change(function () {
+            var postId = $(this).data("id");  // Lấy ID của bài viết
+            var isChecked = $(this).prop("checked"); // Kiểm tra checkbox có được tích không
+
+            $.ajax({
+                url: isChecked
+                ?`https://localhost:7205/api/post/publish/${postId}`
+                :`https://localhost:7205/api/post/unpublish/${postId}`,
+                type: 'PUT',
+                contentType: "application/json",
+                data: JSON.stringify({ isPublished: isChecked }), // Gửi trạng thái mới
+                success: function (response) {
+                    console.log("API Response:", response); // Kiểm tra dữ liệu nhận được
+                    alert(response.message); // Hiển thị thông báo thành công
+                },
+                error: function (xhr) {
+                    console.log("API Error Response:", xhr.responseText); // Xem lỗi chi tiết
+                    alert("Error: " + xhr.responseText); // Hiển thị lỗi nếu có
+                }
+            });
+        });
+    });
+</script>

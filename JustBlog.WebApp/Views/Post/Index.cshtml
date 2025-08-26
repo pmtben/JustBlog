@@ -1,0 +1,78 @@
+﻿@model List<JustBlog.Application.Dtos.PostDto.PostDto>
+
+@{
+    ViewBag.Title = "All Posts";
+}
+
+<style>
+    .pagination .page-item.active .page-link {
+        background-color: #007bff;
+        border-color: #007bff;
+        color: white;
+    }
+
+    .pagination .page-item .page-link {
+        color: #007bff;
+        border-radius: 5px;
+        margin: 0 3px;
+    }
+
+    .pagination .page-item.disabled .page-link {
+        color: #ccc;
+        cursor: not-allowed;
+    }
+
+</style>
+
+<h2>All Post</h2>
+
+<form method="get" asp-action="Index" asp-controller="Post">
+    <input type="hidden" name="categoryname" value="@ViewBag.SelectedCategory" />
+
+    <label for="viewMode">Chế độ xem:</label>
+    <select name="viewMode" id="viewMode" onchange="this.form.submit()">
+        <option value="default" selected="@(ViewBag.ViewMode == "default" ? "selected" : null)">Default</option>
+        <option value="latest" selected="@(ViewBag.ViewMode == "latest" ? "selected" : null)">Latest Post</option>
+    </select>
+</form>
+
+
+
+@foreach (var post in Model)
+{ 
+     <hr /> 
+     <h2>
+         <a href="@Url.Action("Details", "Post", new { id = post.Id })">@post.Title</a>
+     </h2>
+     <p class="text-muted">
+         Posted @post.CreateDate.ToString("MM/dd/yyyy hh:mm tt") with rate @post.Rate by @post.Viewer view(s)
+     </p>
+     <p>@post.PostContent</p>
+}
+
+<!-- Phân trang -->
+<nav aria-label="Pagination">
+    <ul class="pagination justify-content-center mt-4">
+        <!-- Nút Previous -->
+        <li class="page-item @(ViewBag.CurrentPage == 1 ? "disabled" : "")">
+            <a class="page-link" href="@Url.Action("Index", "Post", new { page = ViewBag.CurrentPage - 1, viewMode = ViewBag.ViewMode, categoryname = ViewBag.SelectedCategory })">Previous</a>
+        </li>
+
+        <!-- Hiển thị số trang -->
+        @for (int i = 1; i <= ViewBag.TotalPages; i++)
+        {
+            <li class="page-item @(ViewBag.CurrentPage == i ? "active" : "")">
+                <a class="page-link" href="@Url.Action("Index", "Post", new { page = i, viewMode = ViewBag.ViewMode, categoryname = ViewBag.SelectedCategory })">@i</a>
+            </li>
+        }
+
+        <!-- Nút Next -->
+        <li class="page-item @(ViewBag.CurrentPage == ViewBag.TotalPages ? "disabled" : "")">
+            <a class="page-link" href="@Url.Action("Index", "Post", new { page = ViewBag.CurrentPage + 1, viewMode = ViewBag.ViewMode, categoryname = ViewBag.SelectedCategory })">Next</a>
+        </li>
+    </ul>
+</nav>
+
+
+
+

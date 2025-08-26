@@ -1,0 +1,101 @@
+﻿@using JustBlog.Application.Dtos.PostDto
+@model PostCreateDto
+
+@* @{ *@
+@*     Layout = null; *@
+@* } *@
+
+<h2>Tạo bài viết mới</h2>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+
+}
+<style>
+    .post-form {
+        max-width: 600px; 
+        margin: 0 auto; 
+        padding: 20px;
+        background: #f8f9fa; 
+        border-radius: 8px; 
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+    }
+
+    .form-group {
+        margin-bottom: 15px; 
+    }
+
+    label {
+        font-weight: 600; 
+        margin-bottom: 5px;
+        display: block; 
+    }
+
+    input, textarea, select {
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        width: 100%; 
+    }
+
+    textarea {
+        resize: vertical; 
+    }
+
+    .text-danger {
+        font-size: 14px;
+    }
+
+    .btn-submit {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+        border-radius: 5px;
+    }
+
+</style>
+
+<form asp-action="Create" method="post" class="post-form">
+    <div class="form-group">
+        <label asp-for="Title">Tiêu đề</label>
+        <input asp-for="Title" class="form-control" required />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="PostContent">Nội dung</label>
+        <textarea asp-for="PostContent" class="form-control" rows="5" required></textarea>
+        <span asp-validation-for="PostContent" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="CategoryName">Danh mục</label>
+        <select asp-for="CategoryName" asp-items="ViewBag.Categories" class="form-control" required>
+            <option value="">-- Chọn danh mục --</option>
+        </select>
+        <span asp-validation-for="CategoryName" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="TagNames">Thẻ (ngăn cách bằng dấu phẩy)</label>
+        <input type="text" id="tagInput" name="TagNames" class="form-control" placeholder="Nhập tag, cách nhau bằng dấu phẩy" />
+        <input type="hidden" asp-for="TagNames" id="tagNames" />
+        <span asp-validation-for="TagNames" class="text-danger"></span>
+    </div>
+
+    <input type="hidden" asp-for="UserId" />
+
+    <button type="submit" class="btn btn-primary btn-submit">Tạo bài viết</button>
+</form>
+
+@section Scripts {
+    <script>
+        document.getElementById("tagInput").addEventListener("change", function () {
+            let tags = this.value.split(",").map(tag => tag.trim()).filter(tag => tag.length > 0);
+            document.getElementById("tagNames").value = JSON.stringify(tags);
+        });
+    </script>
+    <partial name="_ValidationScriptsPartial"/>
+}

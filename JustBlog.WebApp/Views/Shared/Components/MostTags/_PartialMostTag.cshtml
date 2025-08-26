@@ -1,0 +1,19 @@
+﻿@using JustBlog.Application.Dtos.TagDto
+@model List<TagMostDto>
+
+@if (Model != null && Model.Any())
+{
+    <div class="most-tags">
+        <h5 class="fw-bold">Most Used Tags</h5>
+        <ul class="list-unstyled">
+            @foreach (var tag in Model)
+            {
+                <li>
+                    <a href="@Url.Action("Index", "Post", new { tag = tag.NameTag })" class="badge bg-primary">
+                        @tag.NameTag
+                    </a>
+                </li>
+            }
+        </ul>
+    </div>
+}

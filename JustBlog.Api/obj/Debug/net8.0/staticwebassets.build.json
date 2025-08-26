@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "1c6DUqzBn+xEol7PfTcxg0Lp6g4Sn0FKknGwmq25rbY=",
+  "Source": "JustBlog.Api",
+  "BasePath": "_content/JustBlog.Api",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

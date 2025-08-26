@@ -1,0 +1,51 @@
+﻿@model List<JustBlog.Application.Dtos.TagDto.TagDto>
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Tag List</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var tag in Model)
+        {
+            <tr id ="t-@tag.NameTag">
+                <td>@tag.NameTag</td>
+                <td>
+                    <button class="btn btn-danger delete-btn" data-id="@tag.NameTag.ToString()">Delete</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<script>
+    document.querySelectorAll(".delete-btn").forEach(button => {
+        button.addEventListener("click", function() {
+            let tag = this.dataset.id;
+            confirmDelete(tag);
+        });
+    });
+
+    function confirmDelete(tag) {
+        if (confirm("Are you sure you want to delete this user?")) {
+            fetch(`https://localhost:7205/api/tag/delete/${tag}`, {
+                method: "DELETE"
+            })
+            .then(response => {
+                if (response.ok) {
+                    alert("Post deleted successfully!");
+                    document.getElementById(`t-${tag}`).remove();
+                } else {
+                    alert("Failed to delete post.");
+                }
+            })
+            .catch(error => console.error("Error:", error));
+        }
+    }
+</script>

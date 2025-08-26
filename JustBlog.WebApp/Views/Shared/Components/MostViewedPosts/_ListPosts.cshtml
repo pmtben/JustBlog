@@ -1,0 +1,14 @@
+﻿@using JustBlog.Application.Dtos.PostDto
+
+@model List<PostDto>
+
+<div class="list-group">
+    @foreach (var post in Model)
+    {
+        <a href="@Url.Action("Details", "Post", new { id = post.Id })" class="list-group-item list-group-item-action">
+            <h5 class="mb-1">@post.Title</h5>
+            <small class="text-muted">Views: @post.Viewer | Date: @post.CreateDate.ToString("MM/dd/yyyy")</small>
+        </a>
+    }
+</div>
+

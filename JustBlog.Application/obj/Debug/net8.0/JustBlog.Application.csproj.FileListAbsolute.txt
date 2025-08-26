@@ -1,0 +1,17 @@
+D:\FPT\.Net\JustBlog\JustBlog.Application\bin\Debug\net8.0\JustBlog.Application.deps.json
+D:\FPT\.Net\JustBlog\JustBlog.Application\bin\Debug\net8.0\JustBlog.Application.dll
+D:\FPT\.Net\JustBlog\JustBlog.Application\bin\Debug\net8.0\JustBlog.Application.pdb
+D:\FPT\.Net\JustBlog\JustBlog.Application\obj\Debug\net8.0\JustBlog.Application.csproj.AssemblyReference.cache
+D:\FPT\.Net\JustBlog\JustBlog.Application\obj\Debug\net8.0\JustBlog.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\FPT\.Net\JustBlog\JustBlog.Application\obj\Debug\net8.0\JustBlog.Application.AssemblyInfoInputs.cache
+D:\FPT\.Net\JustBlog\JustBlog.Application\obj\Debug\net8.0\JustBlog.Application.AssemblyInfo.cs
+D:\FPT\.Net\JustBlog\JustBlog.Application\obj\Debug\net8.0\JustBlog.Application.csproj.CoreCompileInputs.cache
+D:\FPT\.Net\JustBlog\JustBlog.Application\obj\Debug\net8.0\JustBlog.Application.dll
+D:\FPT\.Net\JustBlog\JustBlog.Application\obj\Debug\net8.0\refint\JustBlog.Application.dll
+D:\FPT\.Net\JustBlog\JustBlog.Application\obj\Debug\net8.0\JustBlog.Application.pdb
+D:\FPT\.Net\JustBlog\JustBlog.Application\obj\Debug\net8.0\ref\JustBlog.Application.dll
+D:\FPT\.Net\JustBlog\JustBlog.Application\bin\Debug\net8.0\JustBlog.Domain.dll
+D:\FPT\.Net\JustBlog\JustBlog.Application\bin\Debug\net8.0\JustBlog.Domain.pdb
+D:\FPT\.Net\JustBlog\JustBlog.Application\obj\Debug\net8.0\JustBlog.A2AE6EEF.Up2Date
+D:\FPT\.Net\JustBlog\JustBlog.Application\bin\Debug\net8.0\JustBlog.Infrastructure.dll
+D:\FPT\.Net\JustBlog\JustBlog.Application\bin\Debug\net8.0\JustBlog.Infrastructure.pdb

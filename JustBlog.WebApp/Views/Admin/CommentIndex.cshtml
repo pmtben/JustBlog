@@ -1,0 +1,54 @@
+﻿@model List<JustBlog.Application.Dtos.CommentDto.CommentDto>
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<h2>Comment List</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>User</th>
+            <th>Comment</th>
+            <th>Created Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var comment in Model)
+        {
+            <tr id="c-@comment.Id">
+                <td>@comment.DisplayName</td>
+                <td>@comment.CommentContent</td>
+                <td>@comment.CreateDate</td>
+                <td>
+                    <button class="btn btn-danger delete-btn" data-id="@comment.Id.ToString()">Delete</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<script>
+    document.querySelectorAll(".delete-btn").forEach(button => {
+        button.addEventListener("click", function() {
+            let commentId = this.dataset.id;
+            confirmDelete(commentId);
+        });
+    });
+
+    function confirmDelete(commentId) {
+        if (confirm("Are you sure you want to delete this user?")) {
+            fetch(`https://localhost:7205/api/comment/delete/${commentId}`, {
+                method: "DELETE"
+            })
+            .then(response => {
+                if (response.ok) {
+                    alert("Post deleted successfully!");
+                    document.getElementById(`c-${commentId}`).remove();
+                } else {
+                    alert("Failed to delete post.");
+                }
+            })
+            .catch(error => console.error("Error:", error));
+        }
+    }
+</script>
